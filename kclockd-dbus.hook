@@ -1,0 +1,15 @@
+#!/bin/sh
+# Sourced by AppRun before the application starts. Write a D-Bus service
+# file to the user's data directory so the session bus can start the
+# bundled kclockd daemon on demand.
+
+_kclockd_dbus_dir="${XDG_DATA_HOME:-$HOME/.local/share}/dbus-1/services"
+_kclockd_dbus_file="$_kclockd_dbus_dir/org.kde.kclockd.service"
+
+if [ -n "${APPIMAGE-}" ]; then
+	if ! grep -Fq "Exec=\"$APPIMAGE\" kclockd" "$_kclockd_dbus_file" 2>/dev/null; then
+		mkdir -p "$_kclockd_dbus_dir" 2>/dev/null || :
+		printf '[D-BUS Service]\nName=org.kde.kclockd\nExec="%s" kclockd\n' \
+			"$APPIMAGE" > "$_kclockd_dbus_file" 2>/dev/null || :
+	fi
+fi
