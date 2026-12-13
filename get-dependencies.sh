@@ -28,6 +28,7 @@ pacman -Syu --noconfirm \
 	qqc2-desktop-style      \
 	qt6ct                   \
 	qt6-declarative         \
+	qt6-imageformats        \
 	qt6-multimedia          \
 	qt6-multimedia-ffmpeg   \
 	qt6-svg                 \
@@ -35,8 +36,4 @@ pacman -Syu --noconfirm \
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
-# KClock only plays alarm sounds (Vorbis/Opus/FLAC/MP3/AAC/WAV), so a
-# decoder-only FFmpeg is enough. ffmpeg-nano drops all encoders, network
-# support and every external codec library, which also removes the librsvg,
-# gdk-pixbuf2 and glycin chain that the distro FFmpeg pulls in.
-get-debloated-pkgs --add-common --prefer-nano kiconthemes-mini ffmpeg-nano
+get-debloated-pkgs --add-common --prefer-nano kiconthemes-mini
